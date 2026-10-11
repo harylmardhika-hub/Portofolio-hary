@@ -1,4 +1,3 @@
-Warning: fs was declared with const; use let for reassignable variables.
 # Hary Mardhika — Portfolio
 
 A responsive professional portfolio for Quality Assurance and payment systems, served by a small Node.js static server. It uses native HTML, CSS, and JavaScript and does not need third-party packages.
