@@ -31,8 +31,8 @@ portfolio-landing/
         ├── assets/
         │   ├── brand-mark.svg
         │   ├── favicon.svg
-        │   ├── spptdln-mascot.png
-        │   └── spptdln-mascot-garuda.png
+        │   ├── 1-mascot.png
+        │   └── 2-mascot-garuda.png
         ├── scripts/
         │   └── main.js
         └── styles/
