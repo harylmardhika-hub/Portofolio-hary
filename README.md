@@ -31,8 +31,8 @@ portfolio-landing/
         ├── assets/
         │   ├── brand-mark.svg
         │   ├── favicon.svg
-        │   ├── 1-mascot.png
-        │   └── 2-mascot-garuda.png
+        │   ├── spptdln-mascot.png
+        │   └── spptdln-mascot-garuda.png
         ├── scripts/
         │   └── main.js
         └── styles/
@@ -51,5 +51,5 @@ The portfolio summarizes the professional experience described in the supplied C
 - `src/public/scripts/main.js` — mobile navigation, reveal effects, theme toggle, and email copy action.
 - `src/public/assets/favicon.svg` — site favicon.
 - `src/public/assets/brand-mark.svg` — shared header and footer logo.
-- `src/public/assets/1-mascot.png` — transparent 1 mascot artwork.
-- `src/public/assets/2-mascot-garuda.png` — alternate Garuda-inspired 2 mascot.
+- `src/public/assets/spptdln-mascot.png` — transparent SPPTDLN mascot artwork.
+- `src/public/assets/spptdln-mascot-garuda.png` — alternate Garuda-inspired SPPTDLN mascot.
