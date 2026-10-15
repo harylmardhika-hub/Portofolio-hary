@@ -87,9 +87,11 @@ button { font: inherit; }
 .hero-side-note { position: absolute; bottom: 92px; left: -29px; writing-mode: vertical-rl; transform: rotate(180deg); color: #9a9e94; font: 7px var(--mono); letter-spacing: .8px; }
 
 /* Skills ticker */
-.ticker { overflow: hidden; border-block: 1px solid var(--line); background: #edeee7; }
-.ticker-track { min-width: max-content; padding: 16px max(48px, calc((100vw - var(--page))/2)); display: flex; align-items: center; justify-content: space-around; gap: 36px; color: #6d7367; font: 9px var(--mono); letter-spacing: 1.1px; }
+.ticker { overflow: hidden; padding-left: max(48px, calc((100vw - var(--page))/2)); border-block: 1px solid var(--line); background: #edeee7; }
+.ticker-track { width: max-content; display: flex; color: #6d7367; font: 9px var(--mono); letter-spacing: 1.1px; animation: ticker-scroll 28s linear infinite; }
+.ticker-group { flex: 0 0 auto; padding-right: 36px; display: flex; align-items: center; gap: 36px; white-space: nowrap; }
 .ticker-track i { color: #9277e6; font-size: 13px; font-style: normal; }
+@keyframes ticker-scroll { to { transform: translateX(-50%); } }
 
 /* Selected experience cards */
 .section-space { padding-block: 100px 104px; }
@@ -375,7 +377,9 @@ html[data-theme="dark"] .footer-brand, html[data-theme="dark"] .footer-links but
   .hero-visual { justify-self: center; width: calc(100% - 16px); margin-right: 7px; }
   .hero-sticker { right: -19px; bottom: 55px; width: 72px; height: 72px; }
   .hero-side-note { display: none; }
-  .ticker-track { gap: 24px; padding-block: 14px; font-size: 8px; }
+  .ticker { padding-left: 19px; }
+  .ticker-track { padding-block: 14px; font-size: 8px; }
+  .ticker-group { gap: 24px; padding-right: 24px; }
   .section-space { padding-block: 72px 76px; }
   .section-heading { display: block; margin-bottom: 28px; }
   .section-heading h2, .about-copy h2, .credentials-heading h2, .contact-inner h2 { font-size: clamp(33px, 8.7vw, 46px); letter-spacing: -2px; }
@@ -468,4 +472,5 @@ html[data-theme="dark"] .footer-brand, html[data-theme="dark"] .footer-links but
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .ticker-track { animation: none; }
 }
