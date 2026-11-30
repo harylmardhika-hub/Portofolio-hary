@@ -14,7 +14,8 @@ const CONTENT_TYPES = new Map([
   ['.jpg', 'image/jpeg'],
   ['.jpeg', 'image/jpeg'],
   ['.webp', 'image/webp'],
-  ['.ico', 'image/x-icon']
+  ['.ico', 'image/x-icon'],
+  ['.json', 'application/json; charset=utf-8'],
 ]);
 
 function resolvePublicFile(urlPath) {
@@ -50,12 +51,13 @@ const server = http.createServer(async (request, response) => {
 
   try {
     const file = await fs.readFile(filePath);
-    const contentType = CONTENT_TYPES.get(path.extname(filePath).toLowerCase()) || 'application/octet-stream';
+    const contentType =
+      CONTENT_TYPES.get(path.extname(filePath).toLowerCase()) || 'application/octet-stream';
     response.writeHead(200, {
       'Content-Type': contentType,
       'Cache-Control': 'no-cache',
       'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'strict-origin-when-cross-origin'
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
     });
     response.end(request.method === 'HEAD' ? undefined : file);
   } catch (error) {
@@ -66,7 +68,7 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Portfolio landing page is available at http://localhost:${PORT}`);
+  console.log(`Hary Mardhika Portfolio running at http://localhost:${PORT}`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

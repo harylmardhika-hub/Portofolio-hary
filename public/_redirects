@@ -1,0 +1,2 @@
+# Redirect www ke apex domain utama
+https://www.harymardhika.my.id/* https://harymardhika.my.id/:splat 301!
