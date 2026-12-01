@@ -25,7 +25,7 @@ Dirancang ringan tanpa *third-party runtime dependencies* (~70 KB total aset ter
 | :--- | :--- | :--- | :--- |
 | **Portofolio Utama** | [harymardhika.my.id](https://harymardhika.my.id) | Cloudflare Pages (`portofolio-hary`) | Profil, pengalaman QA, studi kasus, & kontak |
 | **KomuterKu · Jadwal KRL** | [komuterku.harymardhika.my.id](https://komuterku.harymardhika.my.id) | Cloudflare Pages (`komuterku-krl`) | Aplikasi jadwal KRL Jabodetabek Web & Android PWA |
-| **QA Command Center** | [qa-matrix-tools-production.up.railway.app](https://qa-matrix-tools-production.up.railway.app/login.html) | Railway | Platform end-to-end test automation SPPTDLN |
+| **QA Command Center** | [qa-matrix-tools-production.up.railway.app](https://qa-matrix-tools-production.up.railway.app/login.html) | Railway | Platform end-to-end test automation pembayaran lintas negara |
 
 ---
 
@@ -33,11 +33,11 @@ Dirancang ringan tanpa *third-party runtime dependencies* (~70 KB total aset ter
 
 | # | Proyek | Periode / Kategori | Fokus Utama |
 | :-: | :--- | :--- | :--- |
-| `01` | **SPP-TDLN · API & Rekonsiliasi** | 2025 — Sekarang | Pengujian transaksi cross-border, log database, laporan settlement, VAT, & pemantauan SLA |
+| `01` | **Cross-Border Payment · API & Rekonsiliasi** | 2025 — Sekarang | Pengujian transaksi lintas negara, log database, laporan settlement, kalkulasi pajak & biaya, serta pemantauan SLA |
 | `02` | **Alur Pembayaran & Switching** | 2023 — 2025 | Validasi transaksi ATM, kode standar, QR on-us/off-us, dan rekonsiliasi laporan backoffice |
 | `03` | **Pengujian Sistem Kredit** | 2022 — 2023 | Pengujian manual & skenario alur Wholesale Credit dalam proses Agile (Jira) |
 | `04` | **PRIDE · Enterprise Portal** | 2018 | Pengujian 6 modul & penyusunan dokumentasi skenario uji (~185 halaman) |
-| `05` | **QA Command Center** | Automation Platform | Orkestrasi skenario end-to-end SPPTDLN (Verify, Decline, Chargeback, dsb.) |
+| `05` | **QA Command Center** | Automation Platform | Orkestrasi skenario end-to-end transaksi pembayaran internasional (Verify, Decline, Chargeback, dsb.) |
 | `06` | **KomuterKu · Jadwal KRL** | Web & Android PWA | Jadwal KRL real-time Jabodetabek, preset rute, transit otomatis, GPS terdekat, & alarm anti-kebablasan |
 
 ---
@@ -59,8 +59,6 @@ portofolio-hary/
 │       └── main.js                # Menu mobile, reveal observer, tema, copy email
 ├── server/
 │   └── dev-server.js              # Static preview server lokal (Node.js native)
-├── archive/
-│   └── mascot-concepts/           # Arsip konsep ilustrasi (di luar build publish)
 ├── wrangler.jsonc                 # Konfigurasi proyek Cloudflare Pages
 ├── package.json
 └── README.md

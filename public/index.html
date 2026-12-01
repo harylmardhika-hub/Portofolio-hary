@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4ef">
+  <meta name="author" content="Hary Mardhika">
   <meta
     name="description"
     content="Portofolio Hary Mardhika — Quality Assurance untuk sistem pembayaran, API transaksi, integritas data, dan aplikasi web interaktif."
   >
   <link rel="canonical" href="https://harymardhika.my.id/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Hary Mardhika">
   <meta property="og:url" content="https://harymardhika.my.id/">
   <meta property="og:title" content="Hary Mardhika — Quality Assurance &amp; Payment Systems">
   <meta
@@ -25,8 +28,23 @@
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="/styles/main.css">
-  <script src="/scripts/main.js" defer></script>
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+          if (saved === 'dark') {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#20231f');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/main.css?v=5">
+  <script src="/scripts/main.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -193,14 +211,14 @@
       </div>
 
       <div class="project-grid">
-        <!-- 01 SPP-TDLN -->
+        <!-- 01 Cross-Border Payment -->
         <article class="project-card project-card-large reveal">
-          <div class="project-art tax-art">
+          <div class="project-art payment-art">
             <div class="product-topline">
-              <span class="product-mark">SPP<span>·</span>TDLN</span>
+              <span class="product-mark">CB<span>·</span>PAY</span>
               <span class="confidential-tag">SANDBOX · QA</span>
             </div>
-            <div class="tax-title">Transaction <em>assurance.</em></div>
+            <div class="payment-title">Transaction <em>assurance.</em></div>
             <div class="transaction-list">
               <div class="transaction-row">
                 <span class="tx-icon tx-green">↗</span>
@@ -218,19 +236,19 @@
                 <em class="tx-pass">CLEAR</em>
               </div>
             </div>
-            <div class="tax-foot">
+            <div class="payment-foot">
               <span>FSD CHECKLIST</span>
               <span>DATA INTEGRITY <b>✓</b></span>
             </div>
-            <span class="tax-orb"></span>
+            <span class="payment-orb"></span>
           </div>
           <div class="project-info">
             <div>
               <span class="project-index">01 — SISTEM PEMBAYARAN · 2025—SEKARANG</span>
-              <h3>SPP-TDLN · API &amp; rekonsiliasi</h3>
-              <p>Pengujian transaksi internasional, pencatatan data, laporan settlement, VAT, dan pemantauan SLA.</p>
+              <h3>Cross-border payment · API &amp; rekonsiliasi</h3>
+              <p>Pengujian transaksi internasional, pencatatan data, laporan settlement, kalkulasi pajak &amp; biaya, serta pemantauan SLA.</p>
             </div>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-badge" aria-hidden="true">✓</span>
           </div>
           <div class="project-tags">
             <span>API testing</span>
@@ -269,7 +287,7 @@
               <h3>Alur pembayaran &amp; switching</h3>
               <p>Validasi transaksi ATM, kode standar, koneksi QR on-us/off-us, dan rekonsiliasi laporan.</p>
             </div>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-badge" aria-hidden="true">✓</span>
           </div>
           <div class="project-tags">
             <span>ATM flow</span>
@@ -304,7 +322,7 @@
               <h3>Pengujian sistem kredit</h3>
               <p>Pengujian manual dan skenario pada sistem internal Bank Mandiri dalam alur Agile.</p>
             </div>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-badge" aria-hidden="true">✓</span>
           </div>
           <div class="project-tags">
             <span>Manual testing</span>
@@ -343,7 +361,7 @@
               <h3>PRIDE · quality assurance</h3>
               <p>Menguji enam modul dan menyusun dokumentasi skenario, basic path, serta alternative path.</p>
             </div>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-badge" aria-hidden="true">✓</span>
           </div>
           <div class="project-tags">
             <span>Scenario testing</span>
@@ -368,7 +386,7 @@
                   <span>REPORTS</span>
                 </div>
                 <div class="automation-main">
-                  <span class="automation-kicker">SPPTDLN · END-TO-END FLOW</span>
+                  <span class="automation-kicker">CROSS-BORDER · END-TO-END FLOW</span>
                   <strong>Transaction scenarios</strong>
                   <div class="automation-run"><i>✓</i><span>Verify</span><b>RUNNER 01</b><em>READY</em></div>
                   <div class="automation-run"><i>✓</i><span>Decline</span><b>RUNNER 02</b><em>READY</em></div>
@@ -383,9 +401,9 @@
               </div>
             </div>
             <div class="automation-copy">
-              <span class="project-index">05 — PORTOFOLIO AUTOMATION · SPPTDLN</span>
+              <span class="project-index">05 — PORTOFOLIO AUTOMATION · PAYMENT FLOW</span>
               <h3>QA Command Center</h3>
-              <p>Platform end-to-end testing untuk alur transaksi SPPTDLN, mencakup Verify, Decline, Chargeback, dan skenario lainnya.</p>
+              <p>Platform end-to-end testing untuk alur transaksi pembayaran lintas negara, mencakup Verify, Decline, Chargeback, dan skenario lainnya.</p>
               <p class="automation-note">Halaman platform memerlukan akses aman. Tautan membuka halaman login.</p>
               <div class="automation-footer">
                 <a
@@ -399,7 +417,7 @@
                 <div class="project-tags">
                   <span>Test automation</span>
                   <span>End-to-end</span>
-                  <span>SPPTDLN</span>
+                  <span>Cross-border</span>
                 </div>
               </div>
             </div>
@@ -587,9 +605,9 @@
               <h3>Quality Assurance · Backend &amp; Frontend</h3>
               <span>Jalin Pembayaran Nusantara</span>
             </div>
-            <p>Pengujian proyek SPP-TDLN: validasi API transaksi internasional, pencatatan database, rekonsiliasi laporan, VAT, SLA, dan defect management menggunakan Redmine.</p>
+            <p>Pengujian sistem pembayaran lintas negara: validasi API transaksi internasional, pencatatan database, rekonsiliasi laporan, kalkulasi pajak &amp; biaya, SLA, dan defect management menggunakan Redmine.</p>
             <div class="timeline-tags">
-              <span>SPP-TDLN</span><span>API</span><span>Redmine</span><span>FSD</span>
+              <span>Cross-border</span><span>API</span><span>Redmine</span><span>FSD</span>
             </div>
           </div>
         </article>
@@ -729,7 +747,7 @@
       <img src="/assets/brand-mark.svg" alt="">
       <span>Hary Mardhika<span class="wordmark-period">.</span></span>
     </a>
-    <span>© <span id="current-year"></span> · Quality Assurance · harymardhika.my.id</span>
+    <span>© <span id="current-year">2026</span> · Quality Assurance · harymardhika.my.id</span>
     <div class="footer-links">
       <a href="https://komuterku.harymardhika.my.id" target="_blank" rel="noopener noreferrer">KOMUTERKU KRL ↗</a>
       <a href="#top">KEMBALI KE ATAS ↑</a>

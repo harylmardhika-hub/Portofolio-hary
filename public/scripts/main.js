@@ -1,6 +1,7 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navigationLinks = document.querySelector('.navigation-links');
 const themeToggle = document.querySelector('#theme-toggle');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const copyEmailButton = document.querySelector('.copy-email');
 const currentYearEl = document.querySelector('#current-year');
 
@@ -21,6 +22,18 @@ navigationLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', closeMenu);
 });
 
+document.addEventListener('click', (event) => {
+  if (!navigationLinks?.classList.contains('is-open')) return;
+  const target = event.target;
+  if (target instanceof Node && !navigationLinks.contains(target) && !menuToggle?.contains(target)) {
+    closeMenu();
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 700) closeMenu();
+});
+
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu();
 });
@@ -29,21 +42,26 @@ if (currentYearEl) {
   currentYearEl.textContent = String(new Date().getFullYear());
 }
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    });
-  },
-  { threshold: 0.12 }
-);
-
-document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+const revealElements = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add('is-visible'));
+}
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
+  themeColorMeta?.setAttribute('content', theme === 'dark' ? '#20231f' : '#f4f4ef');
   if (themeToggle) {
     themeToggle.textContent = theme === 'dark' ? '☼' : '◐';
     themeToggle.setAttribute(
@@ -72,14 +90,22 @@ try {
   // Keep default light theme.
 }
 
+let copyResetTimer;
 copyEmailButton?.addEventListener('click', async () => {
   const email = copyEmailButton.dataset.email;
   if (!email) return;
   try {
     await navigator.clipboard.writeText(email);
-    copyEmailButton.innerHTML = 'Email tersalin <span aria-hidden="true">✓</span>';
-    window.setTimeout(() => {
-      copyEmailButton.innerHTML = `${email} <span aria-hidden="true">▢</span>`;
+    window.clearTimeout(copyResetTimer);
+    copyEmailButton.replaceChildren(
+      document.createTextNode('Email tersalin '),
+      Object.assign(document.createElement('span'), { textContent: '✓', ariaHidden: 'true' })
+    );
+    copyResetTimer = window.setTimeout(() => {
+      copyEmailButton.replaceChildren(
+        document.createTextNode(`${email} `),
+        Object.assign(document.createElement('span'), { textContent: '▢', ariaHidden: 'true' })
+      );
     }, 1800);
   } catch {
     window.location.href = `mailto:${email}`;
